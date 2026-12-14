@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F4F6F8;
+    color: #14181C;
+  }
+
+  body {
+    @apply font-sans antialiased bg-industrial-bg text-industrial-charcoal selection:bg-steel-600 selection:text-white;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F2A900;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-amber {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-ambercta-500 px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-industrial-charcoal shadow-sm transition-all duration-200 hover:bg-ambercta-400 active:translate-y-px focus-visible:ring-2 focus-visible:ring-ambercta-500 focus-visible:ring-offset-2;
+  }
+
+  .btn-steel {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-steel-600 px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-steel-700 active:translate-y-px focus-visible:ring-2 focus-visible:ring-steel-600 focus-visible:ring-offset-2;
+  }
+
+  .btn-outline-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-white/40 bg-white/5 px-6 py-3.5 text-sm font-semibold uppercase tracking-wider text-white backdrop-blur-sm transition-all duration-200 hover:border-white hover:bg-white/15 active:translate-y-px;
+  }
+
+  .btn-outline-steel {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-steel-600 bg-transparent px-5 py-3 text-sm font-semibold uppercase tracking-wider text-steel-600 transition-all duration-200 hover:bg-steel-600 hover:text-white active:translate-y-px;
+  }
+
+  .industrial-card {
+    @apply rounded-sm border border-industrial-zinc bg-white shadow-industrial transition-all duration-300;
+  }
+
+  .eyebrow-label {
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em];
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
