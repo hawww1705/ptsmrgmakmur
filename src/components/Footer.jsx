@@ -186,13 +186,26 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Watermark Besar Benchcode Dev */}
+      <div className="overflow-hidden border-t border-white/10 bg-[#101418]">
+        <div className="mx-auto max-w-7xl px-4 py-8 text-center sm:px-6 sm:py-10 lg:px-8">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-ambercta-500/85">
+            Website Crafted By
+          </p>
+          <p className="mt-2 select-none font-display text-[clamp(3rem,11.5vw,9.5rem)] font-extrabold uppercase leading-[0.88] tracking-[0.06em] text-white/20">
+            BENCHCODE DEV
+          </p>
+        </div>
+      </div>
+
       <div className="border-t border-white/10 bg-[#0E1114]">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-industrial-zinc/70 sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-2 px-4 pb-20 pt-5 text-center text-xs text-industrial-zinc/70 sm:flex-row sm:gap-4 sm:px-6 sm:pb-16 lg:px-8 lg:pb-6">
           <p>
             &copy; {new Date().getFullYear()} {company.name}. Seluruh hak cipta dilindungi.
           </p>
+          <span className="hidden text-white/25 sm:inline">&bull;</span>
           <p>
-            {company.tagline} — {company.foundedLabel}
+            Developed by <span className="font-semibold text-white">Benchcode Dev</span>
           </p>
         </div>
       </div>
